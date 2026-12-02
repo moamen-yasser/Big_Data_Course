@@ -1,0 +1,29 @@
+<nav class="navbar bg-body-tertiary">
+    <div class="container-fluid justify-content-center justify-content-md-between">
+        <a class="navbar-brand fw-medium fs-3 mb-1 mb-md-0">
+            MET Dashboard
+        </a>
+
+        <form class="d-flex" role="search" action="/user/search" method="GET">
+            <input
+                class="form-control me-2"
+                type="search"
+                name="name"
+                placeholder="Search by name"
+                value="<%= typeof name !== 'undefined' ? name : '' %>"
+                aria-label="Search"
+            />
+            <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+    </div>
+</nav>
+
+<script>
+    // Clicking the X inside the search box clears it and fires a "search" event.
+    // If the box is now empty and we are on the results page, go back to the home page.
+    document.querySelector('nav input[name="name"]').addEventListener("search", (event) => {
+        if (event.target.value.trim() === "" && location.pathname === "/user/search") {
+            location.href = "/";
+        }
+    });
+</script>
