@@ -4,7 +4,7 @@ const methodOverride = require("method-override");
 const Student = require("./models/mydataSchema");
 
 const app = express();
-const port = 3001;
+const port = 3000;
 //handle ejs file to pass data from app.js to html files
 app.set("view engine", "ejs");
 //convert from form data to json
